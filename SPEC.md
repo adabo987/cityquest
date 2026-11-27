@@ -26,7 +26,7 @@ Tento dokument popisuje **čo** aplikácia robí – funkcie, pravidlá a akcept
 | **Kvíz** | 3 otázky s výberom zo 4 možností, práve jedna je správna. |
 | **Splnenie miesta** | Miesto je navštívené **a** kvíz je zodpovedaný aspoň na 2 z 3 otázok správne. |
 | **Odznak** | Ocenenie. Každé miesto má svoj odznak + existujú odznaky za výzvy. |
-| **Výzva** | Úloha naprieč miestami (napr. „Navštív 3 parky“), za ktorú je špeciálny odznak. |
+| **Výzva** | Úloha naprieč miestami (napr. „Splň 3 parky“), za ktorú je špeciálny odznak. |
 
 ---
 
@@ -64,7 +64,7 @@ Tento dokument popisuje **čo** aplikácia robí – funkcie, pravidlá a akcept
   - nezískaný → sivá ikona so zámkom + názov.
 - **F-13** Klik na odznak zobrazí detail: názov, popis, ako sa získava, dátum získania (ak je získaný).
 - **F-14** Tlačidlo „Upraviť meno“ umožní zmeniť meno a priezvisko (rovnaká validácia ako F-02).
-- **F-15** Tlačidlo „Vymazať postup“ (s potvrdením) zmaže odznaky, navštívenia a fotky z aplikácie. Profil zostane.
+- **F-15** Tlačidlo „Vymazať postup“ (s potvrdením) zmaže odznaky, navštívenia a fotky (aj súbory fotiek v telefóne). Profil zostane.
 
 ### 4.3 Obrazovka Mapa
 
@@ -77,7 +77,7 @@ Tento dokument popisuje **čo** aplikácia robí – funkcie, pravidlá a akcept
   - ak vzdialenosť ≤ 50 m → miesto sa označí ako navštívené a otvorí sa **Detail miesta**,
   - ak > 50 m → hláška „Si ešte X m ďaleko. Podíď bližšie.“
 - **F-25** Ak je miesto už navštívené, panel namiesto „Som tu“ zobrazí „Otvoriť“ (detail sa dá otvoriť odkiaľkoľvek).
-- **F-26** Poloha sa obnovuje každých ~5 s alebo pri pohybe o 10 m, len kým je mapa otvorená.
+- **F-26** Poloha sa obnovuje každých ~5 s alebo pri pohybe o 10 m, len kým je otvorená obrazovka Mapa alebo Výzvy.
 
 ### 4.4 Detail miesta (podobrazovka z Mapy aj Výziev)
 
@@ -93,7 +93,7 @@ Tento dokument popisuje **čo** aplikácia robí – funkcie, pravidlá a akcept
 - **F-42** Na konci výsledok „X / 3“.
   - ≥ 2 správne → „Gratulujeme! Získal si odznak {názov}“ + animácia odznaku, miesto sa označí ako splnené.
   - < 2 správne → „Skús to znova“; kvíz sa dá opakovať neobmedzene.
-- **F-43** Poradie možností sa pri každom pokuse premieša.
+- **F-43** Poradie možností sa pri každom pokuse premieša (správnosť sa vyhodnocuje podľa textu odpovede, nie podľa pozície).
 
 ### 4.6 Obrazovka Výzvy
 
@@ -113,7 +113,7 @@ Tento dokument popisuje **čo** aplikácia robí – funkcie, pravidlá a akcept
 | `explorer` | Prieskumník | Navštív 5 miest |
 | `park_lover` | Milovník parkov | Splň 3 miesta kategórie *park* |
 | `historian` | Historik | Splň 5 miest kategórie *pamiatka* |
-| `perfectionist` | Perfekcionista | 5 kvízov na 3 / 3 |
+| `perfectionist` | Perfekcionista | Kvíz na 3 / 3 na 5 rôznych miestach |
 | `photographer` | Fotograf | Odfoť 3 miesta |
 | `city_master` | Majster mesta | Splň všetky miesta |
 
@@ -146,7 +146,7 @@ Tento dokument popisuje **čo** aplikácia robí – funkcie, pravidlá a akcept
 
 | Situácia | Správanie |
 |---|---|
-| GPS je nepresné (presnosť > 50 m) | „Som tu“ funguje len ak `vzdialenosť − presnosť ≤ 50 m`; inak hláška „Čakám na presnejšiu polohu…“. |
+| GPS je nepresné (presnosť horšia ako 30 m) | „Som tu“ zobrazí hlášku „Čakám na presnejšiu polohu…“ a miesto neodomkne. |
 | Bez internetu | Mapa môže byť prázdna/šedá, značky a zoznam miest fungujú. Banner „Si offline“. |
 | Používateľ zatvorí appku uprostred kvízu | Pokus sa neuloží, kvíz začne odznova. |
 | Vypnutá poloha v systéme | Rovnako ako odmietnuté povolenie. |

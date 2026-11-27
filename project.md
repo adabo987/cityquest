@@ -30,13 +30,13 @@ Aplikácia má **3 obrazovky** (spodná navigácia s tromi záložkami):
 - **Odomknutie bodu:** keď je používateľ fyzicky bližšie ako ~50 m (kontrola GPS pri otvorenom bode / tlačidlo „Som tu“), odomkne sa:
   - historická zaujímavosť (text + obrázok),
   - krátky kvíz (3 otázky, výber z možností).
-- **Odznak** získa za: príchod na miesto **a** správne zodpovedaný kvíz.
+- **Odznak** získa za: príchod na miesto **a** zodpovedaný kvíz (aspoň 2 z 3 otázok správne).
 - Voliteľne: tlačidlo „Odfotiť“ – fotka sa uloží do telefónu k danému miestu (bez nahrávania na server).
 
 ### Obrazovka 3 – Výzvy / Zoznam miest
-- Zoznam všetkých miest so stavom: splnené / navštívené / nenavštívené.
+- Zoznam všetkých miest so stavom: ✅ splnené / 🔓 navštívené / 🔒 nenavštívené.
 - Ukazovateľ pokroku (napr. „6 / 15 miest“).
-- Jednoduché **výzvy** (napr. „Navštív 3 parky“, „Odpovedz bez chyby na 5 kvízov“), za ktoré sú špeciálne odznaky.
+- Jednoduché **výzvy** (napr. „Navštív 5 miest“, „Splň 3 parky“), za ktoré sú špeciálne odznaky.
 - Kliknutím na miesto sa presuniem na mapu / k jeho detailu.
 
 ### Dáta v MVP
@@ -62,8 +62,9 @@ Aplikácia má **3 obrazovky** (spodná navigácia s tromi záložkami):
 - **React Native + Expo** (JavaScript/TypeScript) – jedna aplikácia pre Android aj iOS, rýchle testovanie cez aplikáciu Expo Go v mobile.
   - `expo-location` – GPS poloha a výpočet vzdialenosti k bodu
   - `react-native-maps` – mapa a značky (markery)
-  - `expo-camera` alebo `expo-image-picker` – fotka z miesta
-  - `@react-navigation/bottom-tabs` – navigácia medzi 3 obrazovkami
+  - `expo-image-picker` (režim kamera) – fotka z miesta
+  - `expo-router` – navigácia medzi 3 obrazovkami (spodné záložky)
+  - `zustand` – stav aplikácie (odznaky, navštívené miesta)
   - `@react-native-async-storage/async-storage` – lokálne uloženie profilu a odznakov
 - **JSON súbor** s dátami miest (názov, súradnice, popis, fakt, otázky kvízu).
 - **Git + GitHub** – verzovanie kódu.
@@ -73,10 +74,10 @@ Aplikácia má **3 obrazovky** (spodná navigácia s tromi záložkami):
 ### Zariadenia a senzory v telefóne
 | Senzor | Použitie | V MVP? |
 |---|---|---|
-| GPS (určovanie polohy) | Poloha na mape, odomykanie miest | áno |
-| Fotoaparát | Fotka z miesta | áno (voliteľne) |
-| Internet (Wi-Fi / mobilné dáta) | Načítanie mapových podkladov | áno |
-| Gyroskop a akcelerometer | AR | až neskôr |
+| GPS (určovanie polohy) | Poloha na mape, odomykanie miest | ✅ áno |
+| Fotoaparát | Fotka z miesta | ✅ áno (voliteľne) |
+| Internet (Wi-Fi / mobilné dáta) | Načítanie mapových podkladov | ✅ áno |
+| Gyroskop a akcelerometer | AR | ❌ až neskôr |
 
 ### Možné rozšírenia po MVP
 1. Firebase (prihlásenie, cloud databáza, rebríček)

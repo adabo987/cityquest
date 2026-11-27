@@ -21,6 +21,7 @@ Tento dokument popisuje **ako** bude aplikácia postavená – architektúru, š
 | Ukladanie dát | `@react-native-async-storage/async-storage` | Jednoduché key-value úložisko. |
 | Stav aplikácie | **Zustand** (+ `persist` middleware) | Malý, jednoduchý, automaticky ukladá do AsyncStorage. |
 | Spodný panel | `@gorhom/bottom-sheet` | Panel s detailom miesta na mape. |
+| Stav siete | `@react-native-community/netinfo` | Banner „Si offline“. |
 | Ikony | `@expo/vector-icons` | Súčasť Expo. |
 
 ---
@@ -182,10 +183,10 @@ interface GameState {
   badges: Record<string, string>;            // badgeId -> dátum získania
   // akcie
   setProfile(firstName: string, lastName: string): void;
-  markVisited(placeId: string): void;
+  markVisited(placeId: string): string[];                 // vráti nové odznaky
   submitQuiz(placeId: string, score: number): string[];   // vráti nové odznaky
-  setPhoto(placeId: string, uri: string): void;
-  resetProgress(): void;
+  setPhoto(placeId: string, uri: string): string[];      // vráti nové odznaky
+  resetProgress(): void;                                  // zmaže aj priečinok photos/
 }
 ```
 
@@ -219,13 +220,13 @@ export const formatDistance = (m: number) =>
 
 ```
 UNLOCK_RADIUS = 50 m
-MAX_ACCURACY  = 50 m
+MAX_ACCURACY  = 30 m
 
 stlačenie "Som tu":
   ak nie je poloha            → hláška "Zapni polohu"
   ak accuracy > MAX_ACCURACY → "Čakám na presnejšiu polohu…"
   d = distanceMeters(user, place)
-  ak d - accuracy <= UNLOCK_RADIUS → markVisited(place.id), otvor /place/[id]
+  ak d <= UNLOCK_RADIUS        → markVisited(place.id), otvor /place/[id]
   inak                       → "Si ešte {formatDistance(d)} ďaleko"
 ```
 
@@ -258,7 +259,7 @@ submitQuiz(placeId, score):
 | `photos_count` | počet miest s `photoUri` |
 | `all_completed` | všetky miesta splnené |
 
-Tá istá funkcia vracia aj pokrok (`current / target`) pre obrazovku Výzvy. Volá sa aj po `markVisited` a `setPhoto`.
+Tá istá funkcia vracia aj pokrok (`current / target`) pre obrazovku Výzvy. Volá sa aj po `markVisited` a `setPhoto` – preto všetky tri akcie vracajú zoznam nových odznakov, aby sa dala zobraziť hláška (F-62).
 
 ### 5.5 Fotky (`services/photos.ts`)
 
@@ -327,7 +328,7 @@ _layout (koreň)
 │   [ Upraviť meno ]      │
 │ ┌─────┬─────┬─────┐     │
 │ │  7  │  5  │ 6/22│     │
-│ │navšt│splně│odzn.│     │
+│ │navš.│spln.│odzn.│     │
 │ └─────┴─────┴─────┘     │
 │ Odznaky                 │
 │  (🏰)  (🌳)  (🔒)       │

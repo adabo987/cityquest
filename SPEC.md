@@ -45,7 +45,7 @@ Tento dokument popisuje **čo** aplikácia robí – funkcie, pravidlá a akcept
 | US-09 | používateľ | upraviť svoje meno | mal v profile správne údaje |
 | US-10 | používateľ | vymazať svoj postup | mohol hrať odznova |
 
-Prepojenie príbehov a požiadaviek: US-01 → F-01 – F-05 · US-02 → F-20 – F-22, F-26 · US-03 → F-23 · US-04 → F-24, F-25, F-30, F-33 · US-05 → F-31, F-40 – F-43, F-60 · US-06 → F-32 · US-07 → F-10 – F-13, F-62, F-63 · US-08 → F-50 – F-53, F-61 · US-09 → F-14 · US-10 → F-15
+Prepojenie príbehov a požiadaviek: US-01 → F-01 – F-05 · US-02 → F-12 – F-14, F-18 · US-03 → F-15 · US-04 → F-16, F-17, F-19, F-22 · US-05 → F-20, F-23 – F-26, F-31 · US-06 → F-21 · US-07 → F-06 – F-09, F-33, F-34 · US-08 → F-27 – F-30, F-32 · US-09 → F-10 · US-10 → F-11
 
 ---
 
@@ -61,56 +61,56 @@ Prepojenie príbehov a požiadaviek: US-01 → F-01 – F-05 · US-02 → F-20 �
 
 ### 4.2 Obrazovka Profil
 
-- **F-10** Zobrazuje: iniciály (kruhový avatar), meno a priezvisko.
-- **F-11** Štatistiky: počet navštívených miest, počet splnených miest, počet odznakov (napr. „6 / 20“).
-- **F-12** Mriežka všetkých odznakov (3 stĺpce):
+- **F-06** Zobrazuje: iniciály (kruhový avatar), meno a priezvisko.
+- **F-07** Štatistiky: počet navštívených miest, počet splnených miest, počet odznakov (napr. „6 / 20“).
+- **F-08** Mriežka všetkých odznakov (3 stĺpce):
   - získaný → farebná ikona + názov,
   - nezískaný → sivá ikona so zámkom + názov.
-- **F-13** Klik na odznak zobrazí detail: názov, popis, ako sa získava, dátum získania (ak je získaný).
-- **F-14** Tlačidlo „Upraviť meno“ umožní zmeniť meno a priezvisko (rovnaká validácia ako F-02).
-- **F-15** Tlačidlo „Vymazať postup“ (s potvrdením) zmaže odznaky, navštívenia a fotky (aj súbory fotiek v telefóne). Profil zostane.
+- **F-09** Klik na odznak zobrazí detail: názov, popis, ako sa získava, dátum získania (ak je získaný).
+- **F-10** Tlačidlo „Upraviť meno“ umožní zmeniť meno a priezvisko (rovnaká validácia ako F-02).
+- **F-11** Tlačidlo „Vymazať postup“ (s potvrdením) zmaže odznaky, navštívenia a fotky (aj súbory fotiek v telefóne). Profil zostane.
 
 ### 4.3 Obrazovka Mapa
 
-- **F-20** Mapa sa vycentruje na polohu používateľa; ak poloha nie je dostupná, na stred mesta.
-- **F-21** Každé miesto je značka (marker) s farbou podľa stavu:
+- **F-12** Mapa sa vycentruje na polohu používateľa; ak poloha nie je dostupná, na stred mesta.
+- **F-13** Každé miesto je značka (marker) s farbou podľa stavu:
   - sivá = nenavštívené, oranžová = navštívené (kvíz nesplnený), zelená = splnené.
-- **F-22** Tlačidlo „Moja poloha“ vráti mapu na polohu používateľa.
-- **F-23** Klik na značku otvorí **spodný panel (bottom sheet)** s: názvom, obrázkom, krátkym popisom a aktuálnou vzdialenosťou (m / km).
-- **F-24** Tlačidlo **„Som tu“** v paneli:
+- **F-14** Tlačidlo „Moja poloha“ vráti mapu na polohu používateľa.
+- **F-15** Klik na značku otvorí **spodný panel (bottom sheet)** s: názvom, obrázkom, krátkym popisom a aktuálnou vzdialenosťou (m / km).
+- **F-16** Tlačidlo **„Som tu“** v paneli:
   - ak vzdialenosť ≤ 50 m → miesto sa označí ako navštívené a otvorí sa **Detail miesta**,
   - ak > 50 m → hláška „Si ešte X m ďaleko. Podíď bližšie.“
-- **F-25** Ak je miesto už navštívené, panel namiesto „Som tu“ zobrazí „Otvoriť“ (detail sa dá otvoriť odkiaľkoľvek).
-- **F-26** Poloha sa obnovuje každých ~5 s alebo pri pohybe o 10 m, len kým je otvorená obrazovka Mapa alebo Výzvy.
+- **F-17** Ak je miesto už navštívené, panel namiesto „Som tu“ zobrazí „Otvoriť“ (detail sa dá otvoriť odkiaľkoľvek).
+- **F-18** Poloha sa obnovuje každých ~5 s alebo pri pohybe o 10 m, len kým je otvorená obrazovka Mapa alebo Výzvy.
 
 ### 4.4 Detail miesta (podobrazovka z Mapy aj Výziev)
 
-- **F-30** Zobrazuje: obrázok, názov, **historickú zaujímavosť** (odomknutú).
-- **F-31** Tlačidlo **„Spustiť kvíz“** (ak ešte nie je splnený), inak „Kvíz splnený ✓“ s najlepším skóre. Ak skóre nie je 3 / 3, je k dispozícii „Skúsiť znova na 3 / 3“ (kvôli výzve Perfekcionista).
-- **F-32** Tlačidlo **„Odfotiť“** otvorí fotoaparát; fotka sa uloží k miestu a zobrazí sa ako náhľad. Max. 1 fotka na miesto (nová prepíše starú).
-- **F-33** Ak miesto nie je navštívené, detail sa nedá otvoriť (fakt aj kvíz sú zamknuté).
+- **F-19** Zobrazuje: obrázok, názov, **historickú zaujímavosť** (odomknutú).
+- **F-20** Tlačidlo **„Spustiť kvíz“** (ak ešte nie je splnený), inak „Kvíz splnený ✓“ s najlepším skóre. Ak skóre nie je 3 / 3, je k dispozícii „Skúsiť znova na 3 / 3“ (kvôli výzve Perfekcionista).
+- **F-21** Tlačidlo **„Odfotiť“** otvorí fotoaparát; fotka sa uloží k miestu a zobrazí sa ako náhľad. Max. 1 fotka na miesto (nová prepíše starú).
+- **F-22** Ak miesto nie je navštívené, detail sa nedá otvoriť (fakt aj kvíz sú zamknuté).
 
 ### 4.5 Kvíz
 
-- **F-40** 3 otázky, jedna po druhej, každá so 4 možnosťami.
-- **F-41** Po výbere možnosti sa hneď ukáže, či bola správna (zelená / červená) a správna odpoveď; tlačidlo „Ďalej“.
-- **F-42** Na konci výsledok „X / 3“.
+- **F-23** 3 otázky, jedna po druhej, každá so 4 možnosťami.
+- **F-24** Po výbere možnosti sa hneď ukáže, či bola správna (zelená / červená) a správna odpoveď; tlačidlo „Ďalej“.
+- **F-25** Na konci výsledok „X / 3“.
   - ≥ 2 správne a miesto ešte nebolo splnené → „Gratulujeme! Získal si odznak {názov}“ + animácia odznaku, miesto sa označí ako splnené.
   - ≥ 2 správne pri opakovaní už splneného miesta → „Výborne! Miesto už máš splnené.“ (odznak sa neudelí znova).
   - < 2 správne → „Skús to znova“; kvíz sa dá opakovať neobmedzene.
-- **F-43** Poradie možností sa pri každom pokuse premieša (správnosť sa vyhodnocuje podľa textu odpovede, nie podľa pozície).
+- **F-26** Poradie možností sa pri každom pokuse premieša (správnosť sa vyhodnocuje podľa textu odpovede, nie podľa pozície).
 
 ### 4.6 Obrazovka Výzvy
 
-- **F-50** Hore ukazovateľ pokroku: „Splnené miesta: X / N“ (progress bar).
-- **F-51** Sekcia **Výzvy** – každá výzva zobrazuje názov, popis, pokrok (napr. „2 / 3“) a stav (splnená ✓).
-- **F-52** Sekcia **Miesta** – zoznam všetkých miest so stavom 🔒 / 🔓 / ✅ a vzdialenosťou od používateľa, zoradený podľa vzdialenosti.
-- **F-53** Klik na miesto: ak je navštívené → Detail miesta; inak → prepne na Mapu a vycentruje na miesto.
+- **F-27** Hore ukazovateľ pokroku: „Splnené miesta: X / N“ (progress bar).
+- **F-28** Sekcia **Výzvy** – každá výzva zobrazuje názov, popis, pokrok (napr. „2 / 3“) a stav (splnená ✓).
+- **F-29** Sekcia **Miesta** – zoznam všetkých miest so stavom 🔒 / 🔓 / ✅ a vzdialenosťou od používateľa, zoradený podľa vzdialenosti.
+- **F-30** Klik na miesto: ak je navštívené → Detail miesta; inak → prepne na Mapu a vycentruje na miesto.
 
 ### 4.7 Odznaky a výzvy (pravidlá)
 
-- **F-60** Každé miesto má 1 odznak, získa sa pri **splnení miesta**.
-- **F-61** Výzvy v MVP (pevne dané v dátach):
+- **F-31** Každé miesto má 1 odznak, získa sa pri **splnení miesta**.
+- **F-32** Výzvy v MVP (pevne dané v dátach):
 
 | ID | Názov | Podmienka |
 |---|---|---|
@@ -122,8 +122,8 @@ Prepojenie príbehov a požiadaviek: US-01 → F-01 – F-05 · US-02 → F-20 �
 | `photographer` | Fotograf | Odfoť 3 miesta |
 | `city_master` | Majster mesta | Splň všetky miesta |
 
-- **F-62** Výzvy sa vyhodnocujú automaticky po každej zmene (navštívenie, kvíz, fotka). Pri splnení sa zobrazí hláška s novým odznakom.
-- **F-63** Získaný odznak sa nedá stratiť (okrem „Vymazať postup“).
+- **F-33** Výzvy sa vyhodnocujú automaticky po každej zmene (navštívenie, kvíz, fotka). Pri splnení sa zobrazí hláška s novým odznakom.
+- **F-34** Získaný odznak sa nedá stratiť (okrem „Vymazať postup“).
 
 ---
 

@@ -196,7 +196,7 @@ interface GameState {
   setPhoto(placeId: string, uri: string): string[];      // vráti nové odznaky
   resetProgress(): void;                                  // zmaže aj priečinok photos/
   // pomocné (neukladajú sa)
-  pendingBadges: string[];      // odznaky čakajúce na modálne okno (F-62)
+  pendingBadges: string[];      // odznaky čakajúce na modálne okno (F-33)
   dismissPendingBadge(): void;
   hydrated: boolean;            // true po načítaní stavu z AsyncStorage
 }
@@ -229,7 +229,7 @@ export const formatDistance = (m: number) =>
   m < 1000 ? `${Math.round(m)} m` : `${(m / 1000).toFixed(1).replace('.', ',')} km`;  // slovenská desatinná čiarka
 ```
 
-### 5.2 Odomknutie miesta („Som tu“, F-24)
+### 5.2 Odomknutie miesta („Som tu“, F-16)
 
 ```
 UNLOCK_RADIUS = 50 m
@@ -254,7 +254,7 @@ Namiesto skutočného geofencingu (na pozadí) ide o **kontrolu polohy na požia
 
 ```
 applyQuiz(placeId, score):          // volá ju submitQuiz v store
-  ak miesto nie je navštívené → nič (F-33)
+  ak miesto nie je navštívené → nič (F-22)
   progress.bestScore = max(bestScore, score)
   ak score >= 2 a miesto ešte nie je splnené:
       completedAt = teraz
@@ -273,7 +273,7 @@ applyQuiz(placeId, score):          // volá ju submitQuiz v store
 | `photos_count` | počet miest s `photoUri` |
 | `all_completed` | všetky miesta splnené |
 
-Tá istá funkcia vracia aj pokrok (`current / target`) pre obrazovku Výzvy. Volá sa aj po `markVisited` a `setPhoto` – preto všetky tri akcie vracajú zoznam nových odznakov, aby sa dala zobraziť hláška (F-62).
+Tá istá funkcia vracia aj pokrok (`current / target`) pre obrazovku Výzvy. Volá sa aj po `markVisited` a `setPhoto` – preto všetky tri akcie vracajú zoznam nových odznakov, aby sa dala zobraziť hláška (F-33).
 
 ### 5.5 Fotky (`services/photos.ts`)
 

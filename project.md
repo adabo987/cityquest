@@ -31,7 +31,7 @@ Aplikácia má **3 obrazovky** (spodná navigácia s tromi záložkami):
   - historická zaujímavosť (text + obrázok),
   - krátky kvíz (3 otázky, výber z možností).
 - **Odznak** získa za: príchod na miesto **a** zodpovedaný kvíz (aspoň 2 z 3 otázok správne).
-- Voliteľne: tlačidlo „Odfotiť“ – fotka sa uloží do telefónu k danému miestu (bez nahrávania na server).
+- Bonus: tlačidlo „Odfotiť“ – fotka sa uloží do telefónu k danému miestu (bez nahrávania na server). Nie je podmienkou odznaku miesta, započítava sa len do výzvy Fotograf.
 
 ### Obrazovka 3 – Výzvy / Zoznam miest
 - Zoznam všetkých miest so stavom: ✅ splnené / 🔓 navštívené / 🔒 nenavštívené.
@@ -75,7 +75,7 @@ Aplikácia má **3 obrazovky** (spodná navigácia s tromi záložkami):
 | Senzor | Použitie | V MVP? |
 |---|---|---|
 | GPS (určovanie polohy) | Poloha na mape, odomykanie miest | ✅ áno |
-| Fotoaparát | Fotka z miesta | ✅ áno (voliteľne) |
+| Fotoaparát | Fotka z miesta | ✅ áno (bonus) |
 | Internet (Wi-Fi / mobilné dáta) | Načítanie mapových podkladov | ✅ áno |
 | Gyroskop a akcelerometer | AR | ❌ až neskôr |
 

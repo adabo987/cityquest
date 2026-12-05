@@ -11,7 +11,7 @@ Tento dokument popisuje **ako** bude aplikácia postavená – architektúru, š
 
 | Oblasť | Voľba | Prečo |
 |---|---|---|
-| Framework | **React Native + Expo (SDK – aktuálna verzia)** | Jeden kód pre Android aj iOS, testovanie cez Expo Go. |
+| Framework | **React Native + Expo SDK 58** | Jeden kód pre Android aj iOS, testovanie cez Expo Go. |
 | Jazyk | **TypeScript** | Menej chýb vďaka typom (napr. pri dátach miest). |
 | Navigácia | **Expo Router** (súborová navigácia, tabs) | Jednoduché záložky aj podobrazovky. |
 | Mapa | `react-native-maps` | Hotové značky, poloha používateľa, funguje v Expo Go. |
@@ -20,7 +20,7 @@ Tento dokument popisuje **ako** bude aplikácia postavená – architektúru, š
 | Ukladanie súborov | `expo-file-system` | Trvalé uloženie fotiek. |
 | Ukladanie dát | `@react-native-async-storage/async-storage` | Jednoduché key-value úložisko. |
 | Stav aplikácie | **Zustand** (+ `persist` middleware) | Malý, jednoduchý, automaticky ukladá do AsyncStorage. |
-| Spodný panel | `@gorhom/bottom-sheet` | Panel s detailom miesta na mape. |
+| Spodný panel | vlastný komponent (`Animated`) | Panel s detailom miesta na mape – bez ďalšej knižnice, funguje v Expo Go. |
 | Stav siete | `@react-native-community/netinfo` | Banner „Si offline“. |
 | Ikony | `@expo/vector-icons` | Súčasť Expo. |
 
@@ -39,7 +39,7 @@ Jednoduchá trojvrstvová architektúra, všetko v telefóne:
 ┌───────────────▼──────────────────────────┐
 │  Logika (store + služby)                  │
 │  useGameStore  ·  location  ·  badges     │
-│  geo (výpočet vzdialenosti)               │
+│  geo  ·  quiz  ·  photos                  │
 └───────┬───────────────────────┬──────────┘
         │                       │
 ┌───────▼─────────┐   ┌─────────▼──────────┐
@@ -59,46 +59,54 @@ Jednoduchá trojvrstvová architektúra, všetko v telefóne:
 
 ```
 cityquest/
-├── app/                          # Expo Router – obrazovky
-│   ├── _layout.tsx               # koreňový layout, kontrola onboardingu
-│   ├── onboarding.tsx            # prvé spustenie (F-01 – F-05)
-│   ├── (tabs)/
-│   │   ├── _layout.tsx           # spodná navigácia (3 záložky)
-│   │   ├── profile.tsx           # Profil
-│   │   ├── map.tsx               # Mapa
-│   │   └── challenges.tsx        # Výzvy
-│   ├── place/[id].tsx            # Detail miesta
-│   └── quiz/[id].tsx             # Kvíz
 ├── src/
+│   ├── app/                      # Expo Router – každý súbor je obrazovka
+│   │   ├── _layout.tsx           # koreňový Stack, načítanie stavu, modál nového odznaku
+│   │   ├── index.tsx             # presmerovanie: onboarding alebo Mapa
+│   │   ├── onboarding.tsx        # prvé spustenie (F-01 – F-05)
+│   │   ├── (tabs)/
+│   │   │   ├── _layout.tsx       # spodná navigácia (3 záložky)
+│   │   │   ├── profile.tsx       # Profil
+│   │   │   ├── map.tsx           # Mapa
+│   │   │   └── challenges.tsx    # Výzvy
+│   │   ├── place/[id].tsx        # Detail miesta
+│   │   └── quiz/[id].tsx         # Kvíz (modal)
 │   ├── components/
+│   │   ├── Banners.tsx           # banner polohy a offline
 │   │   ├── BadgeGrid.tsx
 │   │   ├── BadgeItem.tsx
-│   │   ├── PlaceMarker.tsx
+│   │   ├── Icon.tsx              # obal nad MaterialCommunityIcons
+│   │   ├── NameForm.tsx          # meno + priezvisko (onboarding, úprava)
+│   │   ├── NewBadgeModal.tsx     # animácia nového odznaku
 │   │   ├── PlaceSheet.tsx        # spodný panel na mape
-│   │   ├── PlaceListItem.tsx
-│   │   ├── ChallengeItem.tsx
+│   │   ├── PlaceListItem.tsx     # riadok miesta + ChallengeItem
 │   │   ├── ProgressBar.tsx
-│   │   ├── QuizQuestion.tsx
 │   │   └── PrimaryButton.tsx
 │   ├── store/
 │   │   └── useGameStore.ts       # Zustand store + persist
 │   ├── services/
-│   │   ├── geo.ts                # haversine, formát vzdialenosti
-│   │   ├── location.ts           # povolenia + useUserLocation hook
-│   │   ├── badges.ts             # vyhodnocovanie výziev
+│   │   ├── geo.ts                # haversine, formát vzdialenosti, checkUnlock
+│   │   ├── location.ts           # povolenia + useLocationTracking hook
+│   │   ├── badges.ts             # pravidlá odznakov a výziev (čisté funkcie)
+│   │   ├── quiz.ts               # miešanie odpovedí, vyhodnotenie podľa textu
 │   │   └── photos.ts             # odfotenie + uloženie
 │   ├── data/
 │   │   ├── places.json
-│   │   └── challenges.json
+│   │   ├── challenges.json
+│   │   ├── images.ts             # statické require obrázkov miest
+│   │   └── index.ts              # PLACES, CHALLENGES, ALL_BADGES
+│   ├── utils/validation.ts
+│   ├── __tests__/                # Jest testy
 │   ├── types.ts
 │   └── theme.ts                  # farby, písmo, rozostupy
 ├── assets/
-│   ├── places/                   # obrázky miest
-│   └── badges/                   # ikony odznakov
+│   └── places/                   # obrázky miest (zatiaľ zástupné)
 ├── project.md
 ├── SPEC.md
 └── DESIGN.md
 ```
+
+Ikony odznakov sú z knižnice MaterialCommunityIcons (súčasť `@expo/vector-icons`), preto nie je potrebný priečinok `assets/badges`.
 
 ---
 
@@ -156,7 +164,7 @@ export interface Challenge {
     "lng": 17.1000,
     "shortDescription": "Dominanta mesta nad Dunajom so štyrmi vežami.",
     "fact": "…",
-    "image": "hrad.jpg",
+    "image": "bratislavsky-hrad.png",
     "quiz": [
       { "question": "…", "options": ["…", "…", "…", "…"], "correctIndex": 1 },
       { "question": "…", "options": ["…", "…", "…", "…"], "correctIndex": 0 },
@@ -187,11 +195,16 @@ interface GameState {
   submitQuiz(placeId: string, score: number): string[];   // vráti nové odznaky
   setPhoto(placeId: string, uri: string): string[];      // vráti nové odznaky
   resetProgress(): void;                                  // zmaže aj priečinok photos/
+  // pomocné (neukladajú sa)
+  pendingBadges: string[];      // odznaky čakajúce na modálne okno (F-62)
+  dismissPendingBadge(): void;
+  hydrated: boolean;            // true po načítaní stavu z AsyncStorage
 }
 ```
 
 - ID odznaku miesta = `place:<placeId>`, ID odznaku výzvy = `challenge:<challengeId>`.
-- Store sa ukladá pod kľúčom `cityquest-state-v1` (verzia v názve kvôli budúcim zmenám).
+- Store sa ukladá pod kľúčom `cityquest-state-v1` (verzia v názve kvôli budúcim zmenám). Ukladajú sa len `profile`, `progress` a `badges`.
+- Akcie store len volajú čisté funkcie `applyVisit`, `applyQuiz`, `applyPhoto` zo `services/badges.ts` – vďaka tomu sa herné pravidlá dajú testovať bez telefónu.
 
 ---
 
@@ -213,7 +226,7 @@ export function distanceMeters(lat1: number, lng1: number, lat2: number, lng2: n
 }
 
 export const formatDistance = (m: number) =>
-  m < 1000 ? `${Math.round(m)} m` : `${(m / 1000).toFixed(1)} km`;
+  m < 1000 ? `${Math.round(m)} m` : `${(m / 1000).toFixed(1).replace('.', ',')} km`;  // slovenská desatinná čiarka
 ```
 
 ### 5.2 Odomknutie miesta („Som tu“, F-24)
@@ -234,13 +247,14 @@ Namiesto skutočného geofencingu (na pozadí) ide o **kontrolu polohy na požia
 
 ### 5.3 Sledovanie polohy (`services/location.ts`)
 
-- Hook `useUserLocation()` volá `Location.watchPositionAsync` s `accuracy: High`, `timeInterval: 5000`, `distanceInterval: 10`.
+- Hook `useLocationTracking()` volá `Location.watchPositionAsync` s `accuracy: High`, `timeInterval: 5000`, `distanceInterval: 10`.
 - Sledovanie sa spustí pri otvorení Mapy/Výziev a zastaví pri odchode (`useFocusEffect`) – šetrí batériu.
 
 ### 5.4 Kvíz a odznaky (`services/badges.ts`)
 
 ```
-submitQuiz(placeId, score):
+applyQuiz(placeId, score):          // volá ju submitQuiz v store
+  ak miesto nie je navštívené → nič (F-33)
   progress.bestScore = max(bestScore, score)
   ak score >= 2 a miesto ešte nie je splnené:
       completedAt = teraz
@@ -265,7 +279,7 @@ Tá istá funkcia vracia aj pokrok (`current / target`) pre obrazovku Výzvy. Vo
 
 1. `ImagePicker.requestCameraPermissionsAsync()`
 2. `ImagePicker.launchCameraAsync({ quality: 0.6 })`
-3. Skopírovať súbor do `FileSystem.documentDirectory + 'photos/<placeId>.jpg'` (prepíše starú).
+3. Skopírovať súbor do `Paths.document/photos/<placeId>-<čas>.jpg` (nové API `File` / `Directory` z `expo-file-system`) a starú fotku zmazať. Čas v názve zabráni zobrazeniu starej fotky z cache.
 4. `setPhoto(placeId, uri)`.
 
 ---
@@ -274,9 +288,9 @@ Tá istá funkcia vracia aj pokrok (`current / target`) pre obrazovku Výzvy. Vo
 
 ```
 _layout (koreň)
- ├─ profil == null → onboarding
+ ├─ index: profil == null → onboarding, inak → Mapa
  └─ (tabs)
-     ├─ Profil      (ikona: person)
+     ├─ Profil      (ikona: account)
      ├─ Mapa        (ikona: map)        ← predvolená záložka
      └─ Výzvy       (ikona: trophy)
  ├─ place/[id]   (push, z Mapy alebo Výziev)
@@ -327,7 +341,7 @@ _layout (koreň)
 │     Ján Kováč           │
 │   [ Upraviť meno ]      │
 │ ┌─────┬─────┬─────┐     │
-│ │  7  │  5  │ 6/22│     │
+│ │  7  │  5  │ 6/20│     │
 │ │navš.│spln.│odzn.│     │
 │ └─────┴─────┴─────┘     │
 │ Odznaky                 │
@@ -402,7 +416,7 @@ _layout (koreň)
 │ Miesta                  │
 │ ✅ Hrad          120 m  │
 │ 🔓 Dóm sv. Martina 350 m│
-│ 🔒 Eurovea       1.2 km │
+│ 🔒 Modrý kostolík 1,2 km│
 ├─────────────────────────┤
 │ 👤 Profil  🗺 Mapa  🏆 Výzvy│
 └─────────────────────────┘
@@ -418,17 +432,17 @@ _layout (koreň)
 | Poloha zamietnutá | Žltý banner hore na Mape/Výzvach + tlačidlo „Nastavenia“ (`Linking.openSettings()`). |
 | Offline | Sivý banner „Si offline – mapa sa nemusí načítať“ (`@react-native-community/netinfo`). |
 | Nový odznak | Modálne okno s ikonou odznaku, krátka animácia (zväčšenie), tlačidlo „Super!“. |
-| Chyba ukladania fotky | Toast „Fotku sa nepodarilo uložiť“. |
+| Chyba ukladania fotky | Hláška (`Alert`) „Fotku sa nepodarilo uložiť“. |
 
 ---
 
 ## 9. Testovanie
 
-- **Unit testy (Jest):** `distanceMeters`, `formatDistance`, `evaluateChallenges`, `submitQuiz` (prah 2/3, opakovanie, žiadne duplicitné odznaky).
+- **Unit testy (Jest):** `distanceMeters`, `formatDistance`, `checkUnlock`, `evaluateChallenges`, `applyVisit` / `applyQuiz` / `applyPhoto` (prah 2/3, opakovanie, žiadne duplicitné odznaky), miešanie kvízu, validácia mena.
 - **Validácia dát:** test, že každé miesto v `places.json` má 3 otázky, 4 možnosti a platný `correctIndex`.
 - **Simulácia polohy:** v Android emulátore (Extended controls → Location) a v iOS simulátore (Features → Location) – overenie hranice 50 m bez chodenia.
 - **Terénny test:** fyzicky aspoň 2 miesta (akceptačné kritérium 3 v SPEC).
-- **Debug prepínač (len vo vývoji):** `UNLOCK_RADIUS` dočasne zvýšiť na napr. 5000 m pre testovanie doma.
+- **Debug prepínač (len vo vývoji):** `DEBUG_LARGE_RADIUS = true` v `src/services/geo.ts` – polomer 5 km a ignoruje sa presnosť GPS. Test overuje, že je pred odovzdaním vypnutý.
 
 ---
 

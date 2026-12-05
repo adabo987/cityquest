@@ -34,14 +34,18 @@ Tento dokument popisuje **čo** aplikácia robí – funkcie, pravidlá a akcept
 
 | ID | Ako… | chcem… | aby… |
 |---|---|---|---|
-| US-01 | nový používateľ | zadať meno a priezvisko | mal aplikácia môj profil |
+| US-01 | nový používateľ | zadať meno a priezvisko | aplikácia mala môj profil |
 | US-02 | používateľ | vidieť na mape svoju polohu a miesta | vedel, kam ísť |
 | US-03 | používateľ | kliknúť na miesto a vidieť popis a vzdialenosť | sa rozhodol, či tam pôjdem |
 | US-04 | používateľ na mieste | odomknúť zaujímavosť | sa dozvedel niečo nové |
 | US-05 | používateľ na mieste | vyplniť kvíz | získal odznak |
-| US-06 | používateľ na mieste | odfotiť miesto | mal spomienku |
+| US-06 | používateľ, ktorý miesto navštívil | odfotiť miesto | mal spomienku |
 | US-07 | používateľ | vidieť svoje odznaky v profile | videl svoj pokrok |
 | US-08 | používateľ | vidieť zoznam miest a výziev | vedel, čo mi ešte chýba |
+| US-09 | používateľ | upraviť svoje meno | mal v profile správne údaje |
+| US-10 | používateľ | vymazať svoj postup | mohol hrať odznova |
+
+Prepojenie príbehov a požiadaviek: US-01 → F-01 – F-05 · US-02 → F-20 – F-22, F-26 · US-03 → F-23 · US-04 → F-24, F-25, F-30, F-33 · US-05 → F-31, F-40 – F-43, F-60 · US-06 → F-32 · US-07 → F-10 – F-13, F-62, F-63 · US-08 → F-50 – F-53, F-61 · US-09 → F-14 · US-10 → F-15
 
 ---
 
@@ -58,7 +62,7 @@ Tento dokument popisuje **čo** aplikácia robí – funkcie, pravidlá a akcept
 ### 4.2 Obrazovka Profil
 
 - **F-10** Zobrazuje: iniciály (kruhový avatar), meno a priezvisko.
-- **F-11** Štatistiky: počet navštívených miest, počet splnených miest, počet odznakov (napr. „5 / 18“).
+- **F-11** Štatistiky: počet navštívených miest, počet splnených miest, počet odznakov (napr. „6 / 20“).
 - **F-12** Mriežka všetkých odznakov (3 stĺpce):
   - získaný → farebná ikona + názov,
   - nezískaný → sivá ikona so zámkom + názov.
@@ -82,7 +86,7 @@ Tento dokument popisuje **čo** aplikácia robí – funkcie, pravidlá a akcept
 ### 4.4 Detail miesta (podobrazovka z Mapy aj Výziev)
 
 - **F-30** Zobrazuje: obrázok, názov, **historickú zaujímavosť** (odomknutú).
-- **F-31** Tlačidlo **„Spustiť kvíz“** (ak ešte nie je splnený), inak „Kvíz splnený ✓“.
+- **F-31** Tlačidlo **„Spustiť kvíz“** (ak ešte nie je splnený), inak „Kvíz splnený ✓“ s najlepším skóre. Ak skóre nie je 3 / 3, je k dispozícii „Skúsiť znova na 3 / 3“ (kvôli výzve Perfekcionista).
 - **F-32** Tlačidlo **„Odfotiť“** otvorí fotoaparát; fotka sa uloží k miestu a zobrazí sa ako náhľad. Max. 1 fotka na miesto (nová prepíše starú).
 - **F-33** Ak miesto nie je navštívené, detail sa nedá otvoriť (fakt aj kvíz sú zamknuté).
 
@@ -91,7 +95,8 @@ Tento dokument popisuje **čo** aplikácia robí – funkcie, pravidlá a akcept
 - **F-40** 3 otázky, jedna po druhej, každá so 4 možnosťami.
 - **F-41** Po výbere možnosti sa hneď ukáže, či bola správna (zelená / červená) a správna odpoveď; tlačidlo „Ďalej“.
 - **F-42** Na konci výsledok „X / 3“.
-  - ≥ 2 správne → „Gratulujeme! Získal si odznak {názov}“ + animácia odznaku, miesto sa označí ako splnené.
+  - ≥ 2 správne a miesto ešte nebolo splnené → „Gratulujeme! Získal si odznak {názov}“ + animácia odznaku, miesto sa označí ako splnené.
+  - ≥ 2 správne pri opakovaní už splneného miesta → „Výborne! Miesto už máš splnené.“ (odznak sa neudelí znova).
   - < 2 správne → „Skús to znova“; kvíz sa dá opakovať neobmedzene.
 - **F-43** Poradie možností sa pri každom pokuse premieša (správnosť sa vyhodnocuje podľa textu odpovede, nie podľa pozície).
 
@@ -129,7 +134,7 @@ Tento dokument popisuje **čo** aplikácia robí – funkcie, pravidlá a akcept
 - **N-03** Poloha sa sleduje **len v popredí** – žiadne sledovanie na pozadí.
 - **N-04** Žiadne osobné dáta neopúšťajú telefón.
 - **N-05** Text čitateľný (min. 14 pt), dostatočný kontrast, tlačidlá min. 44×44 pt.
-- **N-06** Podpora Android 10+ a iOS 15+.
+- **N-06** Podpora Android 10+ a iOS 16.4+ (iOS 16.4 je minimum pre Expo SDK 58).
 
 ---
 
